@@ -74,6 +74,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: "Last updated" comes from the last change to the CV sources
 
       - name: Download PDFs
         uses: actions/download-artifact@v4
@@ -84,7 +86,11 @@ jobs:
       - name: Assemble site
         run: |
           cp -r site/. _site/
-          updated=$(git log -1 --format=%cs)
+          # "Last updated" is the last change to the CV itself: commits that only touch docs, CI or the
+          # landing page don't move it.
+          updated=$(git log -1 --format=%cs -- '*.tex')
+          updated=${updated:-$(git log -1 --format=%cs)}
+          echo "Last updated: $updated"
           repo="${GITHUB_REPOSITORY#*/}"
           sed -i "s/__UPDATED__/$updated/g; s/__REPO__/$repo/g" _site/index.html
           (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) >/dev/null
