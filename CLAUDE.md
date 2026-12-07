@@ -13,7 +13,7 @@ Talk to Alessandro in Italian; keep docs, code and comments in this repo in Engl
 
 - `resume.tex` (English) and `resume-it.tex` (Italian) hold the content; `preamble.tex` holds the shared packages and macros.
 - `resume-signed.tex` and `resume-it-signed.tex` add the GDPR clause, date and signature from `signature.tex`, which is identical in both CV repos.
-- `.github/workflows/deployLaTeX.yml` compiles the four variants with XeLaTeX on every push and PR, and fails if any PDF is longer than one page. On `main` it publishes the plain PDFs and `site/` to GitHub Pages. The landing page's "Last updated" is the date of the last commit that changed a `.tex` file.
+- `.github/workflows/deployLaTeX.yml` compiles the four variants with XeLaTeX on every push and PR, and fails if any PDF is longer than one page. On `main` it publishes the plain PDFs and `site/` to GitHub Pages. The landing page's "Last updated" is the day the last change to a `.tex` file reached `main`.
 - `.github/workflows/signed.yml` builds the signed PDFs on demand into an encrypted zip. They are never published.
 - Dependabot opens PRs here to update the GitHub Actions.
 
