@@ -86,9 +86,9 @@ jobs:
       - name: Assemble site
         run: |
           cp -r site/. _site/
-          # "Last updated" is the last change to the CV itself: commits that only touch docs, CI or the
-          # landing page don't move it.
-          updated=$(git log -1 --format=%cs -- '*.tex')
+          # "Last updated" is when the last change to the CV itself reached main: commits that only touch
+          # docs, CI or the landing page don't move it, and a merged PR counts from the day it was merged.
+          updated=$(git log -1 --first-parent --format=%cs -- '*.tex')
           updated=${updated:-$(git log -1 --format=%cs)}
           echo "Last updated: $updated"
           repo="${GITHUB_REPOSITORY#*/}"
